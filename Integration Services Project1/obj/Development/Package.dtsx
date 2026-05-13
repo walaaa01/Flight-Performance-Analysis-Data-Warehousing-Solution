@@ -1,0 +1,2040 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/6/2026 1:50:09 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-GO216JI"
+  DTS:CreatorName="DESKTOP-GO216JI\IMINFO"
+  DTS:DTSID="{1EDF0CF5-8895-4B40-8B02-8AB75C63F93C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{4D0B07B0-C847-4BA1-A691-A7D797A5EF3D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.Staging1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C525584D-8CFB-4F2A-8675-A2716BC0765C}"
+      DTS:ObjectName="localhost.Staging1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1DB092AD-522E-4B3E-AB69-F60CC044DB03}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="PreviousWatermark">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900 11:21:15 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D38905A6-2EDE-4F60-AB70-0A4F45F75C52}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ProcessName">
+      <DTS:VariableValue
+        DTS:DataType="8">Load_FlightOperations</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{65F6D10B-4FC5-4CBC-B0E0-DF9200EB8641}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Excel_DS_to_Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5E09A38C-77CB-4010-AE10-8DE1E590D5BC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Excel_DS_to_Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Excel_DS_to_Staging\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input].Columns[Copy of ScheduledDeparture]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of ScheduledDeparture"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[NewRowsOnly]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="NewRowsOnly"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]}) &amp;&amp; #{Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]} &gt; @[User::PreviousWatermark]</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL([Copy of ScheduledDeparture]) &amp;&amp; [Copy of ScheduledDeparture] &gt; @[User::PreviousWatermark]</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[OldRowsIgnored]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="OldRowsIgnored"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Excel_DS_to_Staging\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[ScheduledDeparture]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ScheduledDeparture"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledDeparture]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[ActualDeparture]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ActualDeparture"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualDeparture]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[ScheduledArrival]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ScheduledArrival"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledArrival]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[ActualArrival]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ActualArrival"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualArrival]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[DelayMinutes]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DelayMinutes"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayMinutes]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Distance]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Distance"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Cancelled_Clean]"
+                      cachedDataType="i4"
+                      cachedName="Cancelled_Clean"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Cancelled_Clean]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Diverted_Clean]"
+                      cachedDataType="i4"
+                      cachedName="Diverted_Clean"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Diverted_Clean]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Airline]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Airline"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Airline]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[FlightNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="FlightNumber"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightNumber]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[AircraftType]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AircraftType"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[AircraftType]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[TailNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TailNumber"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[TailNumber]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Origin]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Origin"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Origin]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Destination]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Destination"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Destination]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]"
+                      name="Copy of ScheduledDeparture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledDeparture]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualDeparture]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualDeparture]"
+                      name="Copy of ActualDeparture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualDeparture]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledArrival]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledArrival]"
+                      name="Copy of ScheduledArrival"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledArrival]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualArrival]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualArrival]"
+                      name="Copy of ActualArrival"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualArrival]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DelayMinutes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DelayMinutes]"
+                      name="Copy of DelayMinutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayMinutes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]"
+                      name="Copy of Distance"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancelled_Clean]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancelled_Clean]"
+                      name="Copy of Cancelled_Clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Cancelled_Clean]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Diverted_Clean]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Diverted_Clean]"
+                      name="Copy of Diverted_Clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Diverted_Clean]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Airline]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Airline]"
+                      name="Copy of Airline"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Airline]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of FlightNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of FlightNumber]"
+                      name="Copy of FlightNumber"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightNumber]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AircraftType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AircraftType]"
+                      name="Copy of AircraftType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[AircraftType]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TailNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TailNumber]"
+                      name="Copy of TailNumber"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[TailNumber]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Origin]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="3"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Origin]"
+                      name="Copy of Origin"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Origin]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Destination]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="3"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Destination]"
+                      name="Copy of Destination"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Destination]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Excel_DS_to_Staging\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input].Columns[DelayReason]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DelayReason"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input].Columns[Cancelled]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Cancelled"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Cancelled]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input].Columns[Diverted]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Diverted"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Diverted]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[DelayReason_Clean]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[DelayReason_Clean]"
+                      name="DelayReason_Clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]}) || [TRIM](#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]}) == "" ? "No Delay" : [TRIM](#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(DelayReason) || TRIM(DelayReason) == "" ? "No Delay" : TRIM(DelayReason)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Cancelled_Clean]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Cancelled_Clean]"
+                      name="Cancelled_Clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[UPPER]([TRIM](#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Cancelled]})) == "TRUE" ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">UPPER(TRIM(Cancelled)) == "TRUE" ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Diverted_Clean]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Diverted_Clean]"
+                      name="Diverted_Clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[UPPER]([TRIM](#{Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Diverted]})) == "TRUE" ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">UPPER(TRIM(Diverted)) == "TRUE" ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[SourceFileName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="21"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[SourceFileName]"
+                      name="SourceFileName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"flight_delays_ds0.csv"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"flight_delays_ds0.csv"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Excel_DS_to_Staging\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="2057"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Excel_DS_to_Staging\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="{549574E9-D14C-4F0C-921E-57172B11C106}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[FF_FlightDelays_CSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FlightID]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightID]"
+                      name="FlightID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Airline]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Airline]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Airline]"
+                      name="Airline"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FlightNumber]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[FlightNumber]"
+                      name="FlightNumber"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Origin]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Origin]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Origin]"
+                      name="Origin"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Destination]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Destination]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Destination]"
+                      name="Destination"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledDeparture]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ScheduledDeparture]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledDeparture]"
+                      name="ScheduledDeparture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualDeparture]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ActualDeparture]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualDeparture]"
+                      name="ActualDeparture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledArrival]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ScheduledArrival]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ScheduledArrival]"
+                      name="ScheduledArrival"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualArrival]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ActualArrival]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[ActualArrival]"
+                      name="ActualArrival"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayMinutes]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DelayMinutes]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayMinutes]"
+                      name="DelayMinutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DelayReason]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[DelayReason]"
+                      name="DelayReason"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Cancelled]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancelled]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Cancelled]"
+                      name="Cancelled"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Diverted]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diverted]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Diverted]"
+                      name="Diverted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[AircraftType]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AircraftType]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[AircraftType]"
+                      name="AircraftType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[TailNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TailNumber]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[TailNumber]"
+                      name="TailNumber"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Distance]"
+                      length="50"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]"
+                      name="Distance"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FlightID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FlightID" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Airline]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Airline" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FlightNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FlightNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Origin]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Origin" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Destination]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Destination" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ScheduledDeparture]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ScheduledDeparture" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ActualDeparture]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ActualDeparture" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ScheduledArrival]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ScheduledArrival" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ActualArrival]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ActualArrival" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DelayMinutes]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DelayMinutes" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DelayReason]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DelayReason" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancelled]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Cancelled" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diverted]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Diverted" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AircraftType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AircraftType" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TailNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TailNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Distance]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Distance" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Excel_DS_to_Staging\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FlightRaw]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Excel_DS_to_Staging\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.Staging1]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.Staging1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceFileName]"
+                      cachedDataType="wstr"
+                      cachedLength="21"
+                      cachedName="SourceFileName"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceFileName]"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[SourceFileName]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ScheduledDeparture]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of ScheduledDeparture"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledDeparture]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledDeparture]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ActualDeparture]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of ActualDeparture"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActualDeparture]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualDeparture]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ScheduledArrival]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of ScheduledArrival"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledArrival]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ScheduledArrival]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ActualArrival]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of ActualArrival"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActualArrival]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ActualArrival]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of DelayMinutes]"
+                      cachedDataType="i4"
+                      cachedName="Copy of DelayMinutes"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DelayMinutes]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DelayMinutes]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DelayReason_Clean]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="DelayReason_Clean"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DelayReason]"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[DelayReason_Clean]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Cancelled_Clean]"
+                      cachedDataType="i4"
+                      cachedName="Cancelled_Clean"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancelled]"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Cancelled_Clean]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Diverted_Clean]"
+                      cachedDataType="i4"
+                      cachedName="Diverted_Clean"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diverted]"
+                      lineageId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output].Columns[Diverted_Clean]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Distance]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Distance"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Distance]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Airline]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Airline"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Airline]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of FlightNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of FlightNumber"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FlightNumber]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of FlightNumber]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of AircraftType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of AircraftType"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AircraftType]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AircraftType]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of TailNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of TailNumber"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TailNumber]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TailNumber]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Origin]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Copy of Origin"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Origin]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Origin]" />
+                    <inputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Destination]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Copy of Destination"
+                      externalMetadataColumnId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Destination]"
+                      lineageId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Destination]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StgID]"
+                      dataType="i4"
+                      name="StgID" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Airline]"
+                      dataType="wstr"
+                      length="100"
+                      name="Airline" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FlightNumber]"
+                      dataType="wstr"
+                      length="20"
+                      name="FlightNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Origin]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Origin" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Destination]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Destination" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledDeparture]"
+                      dataType="dbTimeStamp"
+                      name="ScheduledDeparture" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActualDeparture]"
+                      dataType="dbTimeStamp"
+                      name="ActualDeparture" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScheduledArrival]"
+                      dataType="dbTimeStamp"
+                      name="ScheduledArrival" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActualArrival]"
+                      dataType="dbTimeStamp"
+                      name="ActualArrival" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DelayMinutes]"
+                      dataType="i4"
+                      name="DelayMinutes" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DelayReason]"
+                      dataType="wstr"
+                      length="100"
+                      name="DelayReason" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancelled]"
+                      dataType="bool"
+                      name="Cancelled" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diverted]"
+                      dataType="bool"
+                      name="Diverted" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AircraftType]"
+                      dataType="wstr"
+                      length="100"
+                      name="AircraftType" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TailNumber]"
+                      dataType="wstr"
+                      length="50"
+                      name="TailNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Distance]"
+                      dataType="i4"
+                      name="Distance" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceFileName]"
+                      dataType="wstr"
+                      length="260"
+                      name="SourceFileName" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadBatchID]"
+                      dataType="i4"
+                      name="LoadBatchID" />
+                    <externalMetadataColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Excel_DS_to_Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Excel_DS_to_Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Excel_DS_to_Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Excel_DS_to_Staging.Paths[Data Conversion Output]"
+              endId="Package\Excel_DS_to_Staging\Conditional Split.Inputs[Conditional Split Input]"
+              name="Data Conversion Output"
+              startId="Package\Excel_DS_to_Staging\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Excel_DS_to_Staging.Paths[Derived Column Output]"
+              endId="Package\Excel_DS_to_Staging\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Excel_DS_to_Staging\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Excel_DS_to_Staging.Paths[Flat File Source Output]"
+              endId="Package\Excel_DS_to_Staging\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Excel_DS_to_Staging\Flat File Source.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\Excel_DS_to_Staging.Paths[NewRowsOnly]"
+              endId="Package\Excel_DS_to_Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="NewRowsOnly"
+              startId="Package\Excel_DS_to_Staging\Conditional Split.Outputs[NewRowsOnly]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Previous Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{FA3F04B8-B6FE-4452-8069-2082ADAAC561}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Previous Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C525584D-8CFB-4F2A-8675-A2716BC0765C}"
+          SQLTask:SqlStatementSource="SELECT LastWatermark&#xA;FROM FlightDW.etl.ExtractWatermark&#xA;WHERE ProcessName = ?;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::PreviousWatermark" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ProcessName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DW Dimensions"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6DAEDD59-C6F5-4490-9EF0-B302BE8BEB61}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DW Dimensions"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C525584D-8CFB-4F2A-8675-A2716BC0765C}"
+          SQLTask:SqlStatementSource="USE FlightDW;&#xA;GO&#xA;&#xA;SET NOCOUNT ON;&#xA;&#xA;------------------------------------------------------------&#xA;-- 1) Load missing dates into FlightDW.dwh.DimDate&#xA;------------------------------------------------------------&#xA;;WITH DatesFromFlights AS&#xA;(&#xA;    SELECT DISTINCT CAST(ScheduledDeparture AS date) AS FullDate&#xA;    FROM Staging.dbo.FlightRaw&#xA;    WHERE ScheduledDeparture IS NOT NULL&#xA;&#xA;    UNION&#xA;&#xA;    SELECT DISTINCT CAST(ScheduledArrival AS date) AS FullDate&#xA;    FROM Staging.dbo.FlightRaw&#xA;    WHERE ScheduledArrival IS NOT NULL&#xA;),&#xA;PreparedDates AS&#xA;(&#xA;    SELECT&#xA;        CONVERT(int, CONVERT(char(8), FullDate, 112)) AS DateKey,&#xA;        FullDate,&#xA;        DAY(FullDate) AS DayNumber,&#xA;        MONTH(FullDate) AS MonthNumber,&#xA;        DATENAME(month, FullDate) AS MonthName,&#xA;        DATEPART(quarter, FullDate) AS QuarterNumber,&#xA;        YEAR(FullDate) AS YearNumber,&#xA;        DATENAME(weekday, FullDate) AS DayName,&#xA;        DATEPART(week, FullDate) AS WeekOfYear,&#xA;        CASE &#xA;            WHEN DATENAME(weekday, FullDate) IN ('Saturday', 'Sunday') THEN 1 &#xA;            ELSE 0 &#xA;        END AS IsWeekend&#xA;    FROM DatesFromFlights&#xA;)&#xA;INSERT INTO dwh.DimDate&#xA;(&#xA;    DateKey,&#xA;    FullDate,&#xA;    DayNumber,&#xA;    MonthNumber,&#xA;    MonthName,&#xA;    QuarterNumber,&#xA;    YearNumber,&#xA;    DayName,&#xA;    WeekOfYear,&#xA;    IsWeekend&#xA;)&#xA;SELECT&#xA;    p.DateKey,&#xA;    p.FullDate,&#xA;    p.DayNumber,&#xA;    p.MonthNumber,&#xA;    p.MonthName,&#xA;    p.QuarterNumber,&#xA;    p.YearNumber,&#xA;    p.DayName,&#xA;    p.WeekOfYear,&#xA;    p.IsWeekend&#xA;FROM PreparedDates p&#xA;WHERE NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM dwh.DimDate d&#xA;    WHERE d.DateKey = p.DateKey&#xA;);&#xA;&#xA;------------------------------------------------------------&#xA;-- 2) Load airlines&#xA;------------------------------------------------------------&#xA;MERGE dwh.DimAirline AS tgt&#xA;USING&#xA;(&#xA;    SELECT DISTINCT &#xA;        LTRIM(RTRIM(Airline)) COLLATE DATABASE_DEFAULT AS AirlineName&#xA;    FROM Staging.dbo.FlightRaw&#xA;    WHERE Airline IS NOT NULL&#xA;      AND LTRIM(RTRIM(Airline)) &lt;&gt; ''&#xA;) AS src&#xA;ON tgt.AirlineName = src.AirlineName&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (AirlineName)&#xA;    VALUES (src.AirlineName);&#xA;&#xA;------------------------------------------------------------&#xA;-- 3) Load airports: Origin + Destination&#xA;------------------------------------------------------------&#xA;MERGE dwh.DimAirport AS tgt&#xA;USING&#xA;(&#xA;    SELECT DISTINCT &#xA;        LEFT(LTRIM(RTRIM(Origin)), 3) COLLATE DATABASE_DEFAULT AS AirportCode&#xA;    FROM Staging.dbo.FlightRaw&#xA;    WHERE Origin IS NOT NULL&#xA;      AND LTRIM(RTRIM(Origin)) &lt;&gt; ''&#xA;&#xA;    UNION&#xA;&#xA;    SELECT DISTINCT &#xA;        LEFT(LTRIM(RTRIM(Destination)), 3) COLLATE DATABASE_DEFAULT AS AirportCode&#xA;    FROM Staging.dbo.FlightRaw&#xA;    WHERE Destination IS NOT NULL&#xA;      AND LTRIM(RTRIM(Destination)) &lt;&gt; ''&#xA;) AS src&#xA;ON tgt.AirportCode = src.AirportCode&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (AirportCode)&#xA;    VALUES (src.AirportCode);&#xA;&#xA;------------------------------------------------------------&#xA;-- 4) Load aircraft&#xA;------------------------------------------------------------&#xA;MERGE dwh.DimAircraft AS tgt&#xA;USING&#xA;(&#xA;    SELECT DISTINCT&#xA;        COALESCE(NULLIF(LTRIM(RTRIM(AircraftType)), ''), 'Unknown') COLLATE DATABASE_DEFAULT AS AircraftType,&#xA;        COALESCE(NULLIF(LTRIM(RTRIM(TailNumber)), ''), 'Unknown') COLLATE DATABASE_DEFAULT AS TailNumber&#xA;    FROM Staging.dbo.FlightRaw&#xA;) AS src&#xA;ON  tgt.AircraftType = src.AircraftType&#xA;AND tgt.TailNumber = src.TailNumber&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (AircraftType, TailNumber)&#xA;    VALUES (src.AircraftType, src.TailNumber);&#xA;&#xA;------------------------------------------------------------&#xA;-- 5) Load delay reasons&#xA;------------------------------------------------------------&#xA;MERGE dwh.DimDelayReason AS tgt&#xA;USING&#xA;(&#xA;    SELECT DISTINCT&#xA;        COALESCE(NULLIF(LTRIM(RTRIM(DelayReason)), ''), 'No Delay / Unknown') COLLATE DATABASE_DEFAULT AS DelayReason&#xA;    FROM Staging.dbo.FlightRaw&#xA;) AS src&#xA;ON tgt.DelayReason = src.DelayReason&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (DelayReason)&#xA;    VALUES (src.DelayReason);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DW FactFlightOperations"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{287BF5C6-1104-4251-AF59-C19CF56E91C1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DW FactFlightOperations"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C525584D-8CFB-4F2A-8675-A2716BC0765C}"
+          SQLTask:SqlStatementSource="USE FlightDW;&#xA;&#xA;SET NOCOUNT ON;&#xA;&#xA;;WITH RawClean AS&#xA;(&#xA;    SELECT&#xA;        s.StgID,&#xA;&#xA;        LTRIM(RTRIM(s.Airline)) COLLATE DATABASE_DEFAULT AS AirlineName,&#xA;        LTRIM(RTRIM(s.FlightNumber)) COLLATE DATABASE_DEFAULT AS FlightNumber,&#xA;        LEFT(LTRIM(RTRIM(s.Origin)), 3) COLLATE DATABASE_DEFAULT AS OriginAirportCode,&#xA;        LEFT(LTRIM(RTRIM(s.Destination)), 3) COLLATE DATABASE_DEFAULT AS DestinationAirportCode,&#xA;&#xA;        s.ScheduledDeparture,&#xA;        s.ActualDeparture,&#xA;        s.ScheduledArrival,&#xA;        s.ActualArrival,&#xA;&#xA;        s.DelayMinutes,&#xA;&#xA;        COALESCE(&#xA;            NULLIF(LTRIM(RTRIM(s.DelayReason)), ''), &#xA;            'No Delay / Unknown'&#xA;        ) COLLATE DATABASE_DEFAULT AS DelayReason,&#xA;&#xA;        CAST(ISNULL(s.Cancelled, 0) AS int) AS CancelledValue,&#xA;        CAST(ISNULL(s.Diverted, 0) AS int) AS DivertedValue,&#xA;&#xA;        COALESCE(&#xA;            NULLIF(LTRIM(RTRIM(s.AircraftType)), ''), &#xA;            'Unknown'&#xA;        ) COLLATE DATABASE_DEFAULT AS AircraftType,&#xA;&#xA;        COALESCE(&#xA;            NULLIF(LTRIM(RTRIM(s.TailNumber)), ''), &#xA;            'Unknown'&#xA;        ) COLLATE DATABASE_DEFAULT AS TailNumber,&#xA;&#xA;        s.Distance&#xA;    FROM Staging.dbo.FlightRaw s&#xA;    WHERE s.ScheduledDeparture IS NOT NULL&#xA;      AND s.ScheduledArrival IS NOT NULL&#xA;      AND s.Airline IS NOT NULL&#xA;      AND s.FlightNumber IS NOT NULL&#xA;      AND s.Origin IS NOT NULL&#xA;      AND s.Destination IS NOT NULL&#xA;),&#xA;SourceClean AS&#xA;(&#xA;    SELECT&#xA;        r.*,&#xA;        ROW_NUMBER() OVER&#xA;        (&#xA;            PARTITION BY &#xA;                r.AirlineName,&#xA;                r.FlightNumber,&#xA;                r.OriginAirportCode,&#xA;                r.DestinationAirportCode,&#xA;                r.ScheduledDeparture&#xA;            ORDER BY r.StgID DESC&#xA;        ) AS rn&#xA;    FROM RawClean r&#xA;),&#xA;SourceRows AS&#xA;(&#xA;    SELECT&#xA;        depDate.DateKey AS DepartureDateKey,&#xA;        arrDate.DateKey AS ArrivalDateKey,&#xA;        air.AirlineKey,&#xA;        org.AirportKey AS OriginAirportKey,&#xA;        dst.AirportKey AS DestinationAirportKey,&#xA;        ac.AircraftKey,&#xA;        dr.DelayReasonKey,&#xA;&#xA;        s.FlightNumber,&#xA;        s.ScheduledDeparture,&#xA;        s.ActualDeparture,&#xA;        s.ScheduledArrival,&#xA;        s.ActualArrival,&#xA;        s.DelayMinutes,&#xA;        s.Distance,&#xA;&#xA;        1 AS FlightCount,&#xA;&#xA;        CASE &#xA;            WHEN s.CancelledValue = 1 THEN 1 &#xA;            ELSE 0 &#xA;        END AS CancelledCount,&#xA;&#xA;        CASE &#xA;            WHEN s.DivertedValue = 1 THEN 1 &#xA;            ELSE 0 &#xA;        END AS DivertedCount,&#xA;&#xA;        CASE&#xA;            WHEN s.ActualDeparture IS NOT NULL &#xA;             AND DATEDIFF(minute, s.ScheduledDeparture, s.ActualDeparture) &lt;= 15&#xA;             AND s.CancelledValue = 0&#xA;            THEN 1&#xA;            ELSE 0&#xA;        END AS DepartureOnTimeFlag,&#xA;&#xA;        CASE&#xA;            WHEN s.ActualArrival IS NOT NULL &#xA;             AND DATEDIFF(minute, s.ScheduledArrival, s.ActualArrival) &lt;= 15&#xA;             AND s.CancelledValue = 0&#xA;            THEN 1&#xA;            ELSE 0&#xA;        END AS ArrivalOnTimeFlag,&#xA;&#xA;        CASE&#xA;            WHEN s.ActualDeparture IS NOT NULL &#xA;             AND s.ActualArrival IS NOT NULL&#xA;            THEN&#xA;                DATEDIFF(minute, s.ActualDeparture, s.ActualArrival)&#xA;                - DATEDIFF(minute, s.ScheduledDeparture, s.ScheduledArrival)&#xA;            ELSE NULL&#xA;        END AS DurationGapMinutes,&#xA;&#xA;        NULL AS LoadBatchID,&#xA;        GETDATE() AS LoadDate&#xA;    FROM SourceClean s&#xA;    INNER JOIN dwh.DimDate depDate&#xA;        ON depDate.DateKey = CONVERT(int, CONVERT(char(8), CAST(s.ScheduledDeparture AS date), 112))&#xA;&#xA;    INNER JOIN dwh.DimDate arrDate&#xA;        ON arrDate.DateKey = CONVERT(int, CONVERT(char(8), CAST(s.ScheduledArrival AS date), 112))&#xA;&#xA;    INNER JOIN dwh.DimAirline air&#xA;        ON air.AirlineName = s.AirlineName&#xA;&#xA;    INNER JOIN dwh.DimAirport org&#xA;        ON org.AirportCode = s.OriginAirportCode&#xA;&#xA;    INNER JOIN dwh.DimAirport dst&#xA;        ON dst.AirportCode = s.DestinationAirportCode&#xA;&#xA;    INNER JOIN dwh.DimAircraft ac&#xA;        ON ac.AircraftType = s.AircraftType&#xA;       AND ac.TailNumber = s.TailNumber&#xA;&#xA;    INNER JOIN dwh.DimDelayReason dr&#xA;        ON dr.DelayReason = s.DelayReason&#xA;&#xA;    WHERE s.rn = 1&#xA;)&#xA;MERGE dwh.FactFlightOperations AS tgt&#xA;USING SourceRows AS src&#xA;ON  tgt.FlightNumber = src.FlightNumber&#xA;AND tgt.ScheduledDeparture = src.ScheduledDeparture&#xA;AND tgt.AirlineKey = src.AirlineKey&#xA;AND tgt.OriginAirportKey = src.OriginAirportKey&#xA;AND tgt.DestinationAirportKey = src.DestinationAirportKey&#xA;&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        tgt.DepartureDateKey = src.DepartureDateKey,&#xA;        tgt.ArrivalDateKey = src.ArrivalDateKey,&#xA;        tgt.AircraftKey = src.AircraftKey,&#xA;        tgt.DelayReasonKey = src.DelayReasonKey,&#xA;        tgt.ActualDeparture = src.ActualDeparture,&#xA;        tgt.ActualArrival = src.ActualArrival,&#xA;        tgt.DelayMinutes = src.DelayMinutes,&#xA;        tgt.Distance = src.Distance,&#xA;        tgt.CancelledCount = src.CancelledCount,&#xA;        tgt.DivertedCount = src.DivertedCount,&#xA;        tgt.DepartureOnTimeFlag = src.DepartureOnTimeFlag,&#xA;        tgt.ArrivalOnTimeFlag = src.ArrivalOnTimeFlag,&#xA;        tgt.DurationGapMinutes = src.DurationGapMinutes,&#xA;        tgt.LoadDate = src.LoadDate&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT&#xA;    (&#xA;        DepartureDateKey,&#xA;        ArrivalDateKey,&#xA;        AirlineKey,&#xA;        OriginAirportKey,&#xA;        DestinationAirportKey,&#xA;        AircraftKey,&#xA;        DelayReasonKey,&#xA;        FlightNumber,&#xA;        ScheduledDeparture,&#xA;        ActualDeparture,&#xA;        ScheduledArrival,&#xA;        ActualArrival,&#xA;        DelayMinutes,&#xA;        Distance,&#xA;        FlightCount,&#xA;        CancelledCount,&#xA;        DivertedCount,&#xA;        DepartureOnTimeFlag,&#xA;        ArrivalOnTimeFlag,&#xA;        DurationGapMinutes,&#xA;        LoadBatchID,&#xA;        LoadDate&#xA;    )&#xA;    VALUES&#xA;    (&#xA;        src.DepartureDateKey,&#xA;        src.ArrivalDateKey,&#xA;        src.AirlineKey,&#xA;        src.OriginAirportKey,&#xA;        src.DestinationAirportKey,&#xA;        src.AircraftKey,&#xA;        src.DelayReasonKey,&#xA;        src.FlightNumber,&#xA;        src.ScheduledDeparture,&#xA;        src.ActualDeparture,&#xA;        src.ScheduledArrival,&#xA;        src.ActualArrival,&#xA;        src.DelayMinutes,&#xA;        src.Distance,&#xA;        src.FlightCount,&#xA;        src.CancelledCount,&#xA;        src.DivertedCount,&#xA;        src.DepartureOnTimeFlag,&#xA;        src.ArrivalOnTimeFlag,&#xA;        src.DurationGapMinutes,&#xA;        src.LoadBatchID,&#xA;        src.LoadDate&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BFD04656-AF71-4797-A56A-6D724A68D239}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C525584D-8CFB-4F2A-8675-A2716BC0765C}"
+          SQLTask:SqlStatementSource="UPDATE FlightDW.etl.ExtractWatermark&#xA;SET &#xA;    LastWatermark = COALESCE(&#xA;        (&#xA;            SELECT MAX(CAST(ScheduledDeparture AS DATETIME2(0)))&#xA;            FROM Staging.dbo.FlightRaw&#xA;        ),&#xA;        LastWatermark&#xA;    ),&#xA;    LastRunDate = SYSDATETIME()&#xA;WHERE ProcessName = 'Load_FlightOperations';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B8B1210A-1419-4F24-ABE4-0D0335782CD9}"
+      DTS:From="Package\Get Previous Watermark"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Excel_DS_to_Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{9D4A6659-3A63-4E4F-9AAA-D633F2AA911A}"
+      DTS:From="Package\Excel_DS_to_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load DW Dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{C05518B4-16BE-4746-893D-67DF5E2C67DC}"
+      DTS:From="Package\Load DW Dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Load DW FactFlightOperations" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{312512CE-4651-4A8B-AA5C-FC6FB250E62F}"
+      DTS:From="Package\Load DW FactFlightOperations"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Watermark" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Excel_DS_to_Staging"
+          TopLeft="490.85715121639,105.223530887485" />
+        <NodeLayout
+          Size="192.8,41.6"
+          Id="Package\Get Previous Watermark"
+          TopLeft="248.000004223415,25.082353292947" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Update Watermark"
+          TopLeft="366.285720523523,386.635299540061" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="344.400004223415,66.682353292947">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="235.257146992975,38.541177594538"
+              Start="0,0"
+              End="235.257146992975,31.041177594538">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.270588797269" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.270588797269"
+                    Point2="0,19.270588797269"
+                    Point3="4,19.270588797269" />
+                  <mssgle:LineSegment
+                    End="231.257146992975,19.270588797269" />
+                  <mssgle:CubicBezierSegment
+                    Point1="231.257146992975,19.270588797269"
+                    Point2="235.257146992975,19.270588797269"
+                    Point3="235.257146992975,23.270588797269" />
+                  <mssgle:LineSegment
+                    End="235.257146992975,31.041177594538" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Load DW Dimensions"
+          TopLeft="178.285717321902,210.44706177497" />
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\Load DW FactFlightOperations"
+          TopLeft="156.571431237824,304.658827802137" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="579.65715121639,146.823530887485">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-312.171433894488,63.623530887485"
+              Start="0,0"
+              End="-312.171433894488,56.123530887485">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8117654437425" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.8117654437425"
+                    Point2="0,31.8117654437425"
+                    Point3="-4,31.8117654437425" />
+                  <mssgle:LineSegment
+                    End="-308.171433894488,31.8117654437425" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-308.171433894488,31.8117654437425"
+                    Point2="-312.171433894488,31.8117654437425"
+                    Point3="-312.171433894488,35.8117654437425" />
+                  <mssgle:LineSegment
+                    End="-312.171433894488,56.123530887485" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="267.228574279863,252.04706177497">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.6117660271668"
+              Start="0,0"
+              End="0,45.1117660271668">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.1117660271668" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="266.971431237824,346.258827802137">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="182.914289285699,40.3764717379245"
+              Start="0,0"
+              End="182.914289285699,32.8764717379245">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.1882358689623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.1882358689623"
+                    Point2="0,20.1882358689623"
+                    Point3="4,20.1882358689623" />
+                  <mssgle:LineSegment
+                    End="178.914289285699,20.1882358689623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="178.914289285699,20.1882358689623"
+                    Point2="182.914289285699,20.1882358689623"
+                    Point3="182.914289285699,24.1882358689623" />
+                  <mssgle:LineSegment
+                    End="182.914289285699,32.8764717379245" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Excel_DS_to_Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Excel_DS_to_Staging\Data Conversion"
+          TopLeft="531.428580478746,209.223532346046" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Excel_DS_to_Staging\Flat File Source"
+          TopLeft="52.5714294667146,72.1882363065304" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Excel_DS_to_Staging\Derived Column"
+          TopLeft="314.285719637968,86.2588247391592" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Excel_DS_to_Staging\Conditional Split"
+          TopLeft="113.714287650828,204.941179344811" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Excel_DS_to_Staging\OLE DB Destination"
+          TopLeft="306.285719501729,308.32941608891" />
+        <EdgeLayout
+          Id="Package\Excel_DS_to_Staging.Paths[Derived Column Output]"
+          TopLeft="390.685719637968,127.858824739159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="218.342860840778,81.3647076068865"
+              Start="0,0"
+              End="218.342860840778,73.8647076068865">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.6823538034433" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.6823538034433"
+                    Point2="0,40.6823538034433"
+                    Point3="4,40.6823538034433" />
+                  <mssgle:LineSegment
+                    End="214.342860840778,40.6823538034433" />
+                  <mssgle:CubicBezierSegment
+                    Point1="214.342860840778,40.6823538034433"
+                    Point2="218.342860840778,40.6823538034433"
+                    Point3="218.342860840778,44.6823538034433" />
+                  <mssgle:LineSegment
+                    End="218.342860840778,73.8647076068865" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Excel_DS_to_Staging.Paths[Data Conversion Output]"
+          TopLeft="531.428580478746,227.882355845428">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-263.314292827918,0"
+              Start="0,0"
+              End="-255.814292827918,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-255.814292827918,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Excel_DS_to_Staging.Paths[NewRowsOnly]"
+          TopLeft="190.914287650828,246.541179344811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="200.571431850901,61.7882367440992"
+              Start="0,0"
+              End="200.571431850901,54.2882367440992">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.8941183720496" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.8941183720496"
+                    Point2="0,30.8941183720496"
+                    Point3="4,30.8941183720496" />
+                  <mssgle:LineSegment
+                    End="196.571431850901,30.8941183720496" />
+                  <mssgle:CubicBezierSegment
+                    Point1="196.571431850901,30.8941183720496"
+                    Point2="200.571431850901,30.8941183720496"
+                    Point3="200.571431850901,34.8941183720496" />
+                  <mssgle:LineSegment
+                    End="200.571431850901,54.2882367440992" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="68.2687823317003,35.8941183720496,64.0338671875,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Excel_DS_to_Staging.Paths[Flat File Source Output]"
+          TopLeft="202.971429466715,92.9882363065304">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111.314290171254,14.0705884326288"
+              Start="0,0"
+              End="103.814290171254,14.0705884326288">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="51.6571450856268,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.6571450856268,0"
+                    Point2="55.6571450856268,0"
+                    Point3="55.6571450856268,4" />
+                  <mssgle:LineSegment
+                    End="55.6571450856268,10.0705884326288" />
+                  <mssgle:CubicBezierSegment
+                    Point1="55.6571450856268,10.0705884326288"
+                    Point2="55.6571450856268,14.0705884326288"
+                    Point3="59.6571450856268,14.0705884326288" />
+                  <mssgle:LineSegment
+                    End="103.814290171254,14.0705884326288" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Excel_DS_to_Staging\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
